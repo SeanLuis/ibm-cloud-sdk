@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\Enums;
+namespace IBMCloud\WatsonX\Enums;
 
 /**
  * WatsonX Foundation Model IDs

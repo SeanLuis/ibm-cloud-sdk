@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces\NLU;
+namespace IBMCloud\Interfaces\NLU;
 
 use InvalidArgumentException;
 

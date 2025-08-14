@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\Params;
+namespace IBMCloud\WatsonX\Params;
 
 /**
  * WatsonX Text Generation Parameters

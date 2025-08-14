@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sean\IbmPhpSdk\IBMCloud\TTS;
+namespace IBMCloud\TTS;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\TextToSpeechException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\TTS\AcceptOptionsInterface;
-use Sean\IbmPhpSdk\IBMCloud\TTS\Enum\AcceptOptions as AO;
+use IBMCloud\Exceptions\TextToSpeechException;
+use IBMCloud\Interfaces\TTS\AcceptOptionsInterface;
+use IBMCloud\TTS\Enum\AcceptOptions as AO;
 
 class AcceptOptions implements AcceptOptionsInterface
 {

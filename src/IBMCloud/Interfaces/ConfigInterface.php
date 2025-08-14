@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
 use Symfony\Component\Yaml\Yaml;
 

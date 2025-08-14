@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX;
+namespace IBMCloud\WatsonX;
 
-use Sean\IbmPhpSdk\IBMCloud\Helpers\HttpClient;
+use IBMCloud\Helpers\HttpClient;
 
 /**
  * IBM WatsonX Connection Manager

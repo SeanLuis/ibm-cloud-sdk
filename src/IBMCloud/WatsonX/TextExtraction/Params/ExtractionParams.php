@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\TextExtraction\Params;
+namespace IBMCloud\WatsonX\TextExtraction\Params;
 
 /**
  * Text Extraction Parameters

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\TextExtraction\Models;
+namespace IBMCloud\WatsonX\TextExtraction\Models;
 
 /**
  * Text Extraction Request Model

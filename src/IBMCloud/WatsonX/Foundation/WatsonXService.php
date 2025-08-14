@@ -1,12 +1,12 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\Foundation;
+namespace IBMCloud\WatsonX\Foundation;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\Config;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\Endpoints;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\HttpClient;
+use IBMCloud\Helpers\Config;
+use IBMCloud\Helpers\Endpoints;
+use IBMCloud\Helpers\HttpClient;
 
 /**
  * Base service class for WatsonX AI services

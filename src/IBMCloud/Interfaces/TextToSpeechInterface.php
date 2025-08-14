@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\TextToSpeechException;
+use IBMCloud\Exceptions\TextToSpeechException;
 
 /**
  * Interface for Watson Text to Speech service.

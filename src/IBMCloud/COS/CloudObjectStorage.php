@@ -1,10 +1,10 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\COS;
+namespace IBMCloud\COS;
 
-use Sean\IbmPhpSdk\IBMCloud\Core\BaseService;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\CloudObjectStorageInterface;
+use IBMCloud\Core\BaseService;
+use IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Interfaces\CloudObjectStorageInterface;
 
 /**
  * Class for interacting with IBM Cloud Object Storage (COS) service.

@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Helpers;
+namespace IBMCloud\Helpers;
 
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\ConfigInterface;
+use IBMCloud\Interfaces\ConfigInterface;
 use Symfony\Component\Yaml\Yaml;
 
 /**

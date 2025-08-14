@@ -1,60 +1,68 @@
 # IBM Cloud SDK for PHP
 
-The IBM Cloud SDK for PHP is a library that provides an easy way to interact with IBM Cloud services from applications
-written in PHP. The SDK currently supports IBM NLU and IBM COS.
+A comprehensive PHP SDK for IBM Cloud services with full support for WatsonX AI, including Foundation Models, Text Extraction, and Cloud Object Storage integration.
 
-### Requirements
+## Features
 
-| Requisito         | Versión requerida | Enlace de descarga                |
-|-------------------|-------------------|-----------------------------------|
-| PHP               | ^8.1              | https://www.php.net/downloads     |
-| GuzzleHTTP/Guzzle | ^7.5              | https://github.com/guzzle/guzzle  |
-| Symfony/Yaml      | ^6.2              | https://github.com/symfony/yaml   |
-| Symfony/Dotenv    | ^6.2              | https://github.com/symfony/dotenv |
-| ext-yaml          | *                 | N/A                               |
-| ext-fileinfo      | *                 | N/A                               |
-| ext-curl          | *                 | N/A                               |
-| ext-simplexml     | *                 | N/A                               |
+- **WatsonX Foundation Models** - Complete integration with IBM WatsonX AI for text generation
+- **WatsonX Text Extraction** - Advanced document processing and text extraction from various file formats
+- **Cloud Object Storage (COS)** - Full support for IBM Cloud Object Storage operations
+- **Connection Manager** - Independent connection management for Data Platform API
+- **Natural Language Understanding (NLU)** - Text analysis and entity extraction
+- **Text-to-Speech (TTS)** - Convert text to natural-sounding audio
+- **Speech-to-Text (STT)** - Transcribe audio to text
 
-It is important to ensure that the required PHP extensions are enabled in the server environment. The SDK also requires
-access to the IBM Cloud services that it is interacting with, such as IBM Cloud Object Storage and IBM Watson Natural
-Language Understanding.
+## Requirements
 
-Note that the composer package manager will automatically install all the required dependencies and their dependencies
-during installation of the SDK.
+| Requirement       | Version Required | Link                               |
+|-------------------|------------------|-----------------------------------|
+| PHP               | >=8.1            | https://www.php.net/downloads     |
+| GuzzleHTTP/Guzzle | ^7.5             | https://github.com/guzzle/guzzle  |
+| Symfony/Yaml      | ^6.2             | https://github.com/symfony/yaml   |
+| Symfony/Dotenv    | ^6.2             | https://github.com/symfony/dotenv |
+| ext-yaml          | *                | PHP Extension                     |
+| ext-fileinfo      | *                | PHP Extension                     |
+| ext-curl          | *                | PHP Extension                     |
+| ext-simplexml     | *                | PHP Extension                     |
+| ext-json          | *                | PHP Extension                     |
 
-### Installation
+## Installation
 
-To install the SDK, you can use Composer. If you don't already have Composer installed on your system, follow the
-instructions at https://getcomposer.org to install it.
+Install the SDK using Composer:
 
-**Run the following command in your terminal to install the SDK:**
-
-```CMD 
-composer require sean-luis/ibm-php-sdk
+```bash
+composer require nshkuro/ibm-cloud-sdk
 ```
 
-### Setting
+## Configuration
 
-Before using the **SDK**, you must set up your **IBM Cloud credentials**. You can do it by creating a **YAML** file
-or **ENV** file in the root directory of your project with the following keys
+Configure your IBM Cloud credentials using either YAML or ENV files:
 
-```YAML
+### YAML Configuration (ibm-cloud.yaml)
+
+```yaml
 ibm:
     api_key: "<IBM_CLOUD_API_KEY>"
     url: "<IBM_CLOUD_URL>"
+
+watsonx:
+    api_key: "<WATSONX_API_KEY>"
+    project_id: "<WATSONX_PROJECT_ID>"
+    ml_url: "<WATSONX_ML_URL>"
+    data_platform_url: "<DATA_PLATFORM_URL>"
+
+cos:
+    access_key: "<IBM_COS_ACCESS_KEY>"
+    secret_key: "<IBM_COS_SECRET_KEY>"
+    url: "<IBM_COS_URL>"
+    region: "<IBM_COS_REGION>"
+    bucket: "<IBM_COS_BUCKET>"
+    instance_id: "<IBM_COS_INSTANCE_ID>"
 
 nlu:
     api_key: "<IBM_NLU_API_KEY>"
     url: "<IBM_NLU_URL>"
     version: "<IBM_NLU_VERSION>"
-
-cos:
-    api_key: "<IBM_COS_API_KEY>"
-    url: "<IBM_COS_URL>"
-    region: "<IBM_COS_REGION>"
-    bucket: "<IBM_COS_BUCKET>"
-    instance_id: "<IBM_COS_INSTANCE_ID>"
 
 tts:
     api_key: "<IBM_TTS_API_KEY>"
@@ -67,18 +75,24 @@ stt:
     version: "<IBM_STT_VERSION>"
 ```
 
-Or you can use **ENV**:
+### Environment Variables (.env)
 
 ```dotenv
-IBM_NLU_API_KEY=<IBM_NLU_API_KEY>
-IBM_NLU_URL=<IBM_NLU_URL>
-IBM_NLU_VERSION=<IBM_NLU_VERSION>
+WATSONX_API_KEY=<WATSONX_API_KEY>
+WATSONX_PROJECT_ID=<WATSONX_PROJECT_ID>
+WATSONX_ML_URL=<WATSONX_ML_URL>
+WATSONX_DATA_PLATFORM_URL=<DATA_PLATFORM_URL>
 
-IBM_COS_API_KEY=<IBM_COS_API_KEY>
+IBM_COS_ACCESS_KEY=<IBM_COS_ACCESS_KEY>
+IBM_COS_SECRET_KEY=<IBM_COS_SECRET_KEY>
 IBM_COS_URL=<IBM_COS_URL>
 IBM_COS_REGION=<IBM_COS_REGION>
 IBM_COS_BUCKET=<IBM_COS_BUCKET>
-IBM_COS_REFERENCE_SERCICE_ID=<IBM_COS_INSTANCE_ID>
+IBM_COS_INSTANCE_ID=<IBM_COS_INSTANCE_ID>
+
+IBM_NLU_API_KEY=<IBM_NLU_API_KEY>
+IBM_NLU_URL=<IBM_NLU_URL>
+IBM_NLU_VERSION=<IBM_NLU_VERSION>
 
 IBM_TTS_API_KEY=<IBM_TTS_API_KEY>
 IBM_TTS_URL=<IBM_TTS_URL>
@@ -92,33 +106,252 @@ IBM_CLOUD_API_KEY=<IBM_CLOUD_APIKEY>
 IBM_CLOUD_URL=<IBM_CLOUD_URL>
 ```
 
-Replace the variables you think you'll use in each case you see fit with your own IBM Cloud credentials.
+# WatsonX AI Integration
 
-# Implementation
+## WatsonX Foundation Models
 
-## **Natural Language Understanding**
+The Foundation Models service provides access to IBM's advanced AI models for text generation, summarization, and more.
 
-The **NaturalLanguageUnderstanding** class provides an easy way to interact with **IBM NLU**.
+### Basic Usage
 
 ```php
-use IBMCloud\Helpers\Config;
+use IBMCloud\WatsonX\Foundation\FoundationModels;
+use IBMCloud\WatsonX\Params\GenerationParams;
+use IBMCloud\WatsonX\Enums\ModelIds;
+
+// Initialize the service
+$fm = new FoundationModels($apiKey, $projectId, $wxUrl);
+
+// Configure generation parameters
+$params = new GenerationParams();
+$params->setDecodingMethod('greedy')
+       ->setMaxNewTokens(200)
+       ->setTemperature(0.7)
+       ->setTopP(0.9);
+
+// Generate text
+$prompt = "Explain the benefits of cloud computing in simple terms:";
+$response = $fm->generateText(
+    $prompt,
+    ModelIds::GRANITE_13B_CHAT_V2,
+    $params
+);
+
+echo $response['results'][0]['generated_text'];
+```
+
+### Supported Models
+
+The SDK includes an extensive enum of supported models:
+
+```php
+use IBMCloud\WatsonX\Enums\ModelIds;
+
+// Examples of available models
+ModelIds::GRANITE_13B_CHAT_V2
+ModelIds::LLAMA_3_70B_INSTRUCT
+ModelIds::MIXTRAL_8X7B_INSTRUCT
+ModelIds::FLAN_T5_XXL
+// ... and many more
+```
+
+### Advanced Generation Parameters
+
+```php
+$params = new GenerationParams();
+$params->setDecodingMethod('sample')
+       ->setMaxNewTokens(500)
+       ->setMinNewTokens(50)
+       ->setTemperature(0.8)
+       ->setTopP(0.95)
+       ->setTopK(50)
+       ->setRepetitionPenalty(1.1)
+       ->setStopSequences(["\n\n", "END"])
+       ->setIncludeStopSequence(false);
+```
+
+## WatsonX Text Extraction
+
+The Text Extraction service processes documents and extracts structured text from various file formats including PDF, Excel, Word, and more.
+
+### Basic Text Extraction
+
+```php
+use IBMCloud\WatsonX\TextExtraction\TextExtraction;
+use IBMCloud\WatsonX\ConnectionManager;
+use IBMCloud\COS\CloudObjectStorage;
+
+// Initialize Cloud Object Storage
+$cos = new CloudObjectStorage(
+    $cosAccessKey,
+    $cosSecretKey,
+    $cosUrl
+);
+
+// Initialize Connection Manager
+$connectionManager = new ConnectionManager($token, $projectId, $wxUrl);
+
+// Create or get existing connection
+$connectionId = $connectionManager->getOrCreateConnection(
+    'My Text Extraction Connection',
+    $cosUrl,
+    $bucket,
+    $cosAccessKey,
+    $cosSecretKey
+);
+
+// Initialize Text Extraction with connection
+$textExtraction = new TextExtraction(
+    $token,
+    $projectId,
+    $cos,
+    $bucket,
+    $connectionId,
+    $wxUrl
+);
+
+// Extract text from a file
+$fileContent = file_get_contents('document.pdf');
+$extractedText = $textExtraction->extractTextFromFile(
+    $fileContent,
+    'document.pdf'
+);
+
+echo $extractedText;
+```
+
+### Advanced Extraction with Parameters
+
+```php
+use IBMCloud\WatsonX\TextExtraction\Params\ExtractionParams;
+
+// Configure extraction parameters
+$params = new ExtractionParams();
+$params->setOcrEnabled(true)
+       ->setTableExtractionEnabled(true)
+       ->setFormatConversion('markdown')
+       ->setLanguageHint('en');
+
+// Extract with custom parameters
+$result = $textExtraction->extractTextFromFile(
+    $fileContent,
+    'complex_document.xlsx',
+    $params
+);
+```
+
+## Connection Manager
+
+The Connection Manager provides independent management of Data Platform API connections, enabling reusable connections across services.
+
+### Creating and Managing Connections
+
+```php
+use IBMCloud\WatsonX\ConnectionManager;
+
+// Initialize Connection Manager
+$connectionManager = new ConnectionManager($token, $projectId, $wxUrl);
+
+// Create a new connection
+$connectionId = $connectionManager->createDataConnection(
+    'Production Data Connection',
+    $cosUrl,
+    $bucket,
+    $accessKey,
+    $secretKey,
+    'Production connection for document processing'
+);
+
+// List all connections
+$connections = $connectionManager->listConnections();
+foreach ($connections as $connection) {
+    echo "Connection: {$connection['entity']['name']} - ID: {$connection['metadata']['asset_id']}\n";
+}
+
+// Find connection by name
+$existingConnectionId = $connectionManager->findConnectionByName('Production Data Connection');
+
+// Get or create connection (reuses existing if found)
+$connectionId = $connectionManager->getOrCreateConnection(
+    'Reusable Connection',
+    $cosUrl,
+    $bucket,
+    $accessKey,
+    $secretKey
+);
+```
+
+### Clean Architecture Pattern
+
+The SDK follows clean architecture principles with separated concerns:
+
+```php
+// 1. Create independent Connection Manager
+$connectionManager = new ConnectionManager($token, $projectId, $wxUrl);
+
+// 2. Get/create connection ID
+$connectionId = $connectionManager->getOrCreateConnection(...);
+
+// 3. Pass connection ID to services that need it
+$textExtraction = new TextExtraction(
+    $token,
+    $projectId,
+    $cos,
+    $bucket,
+    $connectionId,  // Pass the connection ID
+    $wxUrl
+);
+
+// Connection Manager can be reused across different services
+$anotherService = new AnotherWatsonXService($token, $projectId, $connectionId);
+```
+
+## Cloud Object Storage (COS)
+
+Enhanced Cloud Object Storage support with HMAC authentication:
+
+### HMAC Authentication
+
+```php
+use IBMCloud\COS\CloudObjectStorage;
+
+// Initialize COS with HMAC credentials
+$cos = new CloudObjectStorage(
+    $accessKey,
+    $secretKey,
+    $cosUrl,
+    $region // optional
+);
+
+// Upload a file
+$cos->putObject($bucket, 'file.txt', 'File content');
+
+// Download a file
+$content = $cos->getObject($bucket, 'file.txt');
+
+// List objects
+$objects = $cos->listObjects($bucket);
+
+// Delete an object
+$cos->deleteObject($bucket, 'file.txt');
+
+// Copy object
+$cos->copyObject($sourceBucket, 'source.txt', $destBucket, 'dest.txt');
+```
+
+## Natural Language Understanding (NLU)
+
+Analyze text to extract entities, keywords, sentiment, and more:
+
+```php
 use IBMCloud\NLU\NaturalLanguageUnderstanding;
+use IBMCloud\NLU\Params\NLUFeaturesParams;
 
-// Load IBM Cloud credentials from a YAML file
-$credentials = Config::getCredentials('ibm-cloud.yaml');
-
-$authenticator = new IamAuthenticator($credentials['ibm']['api_key']);
-
-$token = $authenticator->getAccessToken();
-
-// Create an instance of NaturalLanguageUnderstanding
+// Initialize NLU
 $nlu = new NaturalLanguageUnderstanding($token, $url, $version);
 
-// Define the text to analyze
-$text = "I am very happy with the result of today's game.";
-
-// Define your feature options for text analysis
-$options = [
+// Configure analysis features
+$features = new NLUFeaturesParams([
     'entities' => [
         'sentiment' => true,
         'emotion' => true,
@@ -135,494 +368,151 @@ $options = [
     'categories' => [
         'limit' => 5,
     ],
-];
+]);
 
-// Instantiate NLUFeaturesParams with custom options
-$nluFeaturesParams = new NLUFeaturesParams($options);
+// Analyze text
+$text = "IBM Cloud provides powerful AI services for developers.";
+$analysis = $nlu->analyze($text, $features);
 
-// Make the request to IBM NLU
-$response = $nlu->analyze($text, $features);
-
-// Print the results
-foreach ($response['keywords'] as $keyword) {
-    echo $keyword['text'].' => Sentiment: '.$keyword['sentiment']['score'].', Emotion: '.$keyword['emotion']['sadness']
-    .'<br>';
+// Access results
+foreach ($analysis['keywords'] as $keyword) {
+    echo "{$keyword['text']} - Relevance: {$keyword['relevance']}\n";
 }
 ```
 
-> Creates a new instance of the Natural Language Understanding class.
-```PHP
-new NaturalLanguageUnderstanding($token, $url, $version)
-```
+## Text-to-Speech (TTS)
 
-**Parameters:**
-
-```
-$token (string): The IBM Cloud response token.
-$url (string): IBM NLU URL.
-$version (string): The version of IBM NLU.
-```
-
-### Analyze
-
-> Parses the supplied text using IBM NLU and returns the results.
-```PHP
-$nlu->analyze($text, $features)
-```
-
-**Parameters:**
-
-```
-$text (string): The text to analyze.
-$features (array): The characteristics that you want to analyze. See the IBM NLU documentation for a complete list of available features.
-```
-
-**Response:**
-An array containing the results of the analysis.
-
-### AnalysisFeature
-
-> Represents the features that can be analyzed with Natural Language Understanding.
-```PHP
-new NLUFeaturesParams($options)
-```
-
-## **Cloud Object Storage**
-
-The **CloudObjectStorage** class provides an easy way to interact with **IBM COS**.
+Convert text to natural-sounding audio:
 
 ```php
-use IBMCloud\Helpers\Config;
-use IBMCloud\COS\CloudObjectStorage;
-
-// Load IBM Cloud credentials from a YAML file
-$credentials = Config::getCredentials('ibm-cloud.yaml');
-
-// Sign in and get IBM Cloud token
-$authenticator = new IamAuthenticator($credentials['ibm']['api_key']);
-
-$token = $authenticator->getAccessToken();
-
-// Create an instance of CloudObjectStorage
-$this->cos = new CloudObjectStorage(
-    $token,
-    $credentials['cos']['instance_id'],
-    $credentials['cos']['url']
-);        
-
-// Upload a file to IBM COS
-$objectName = 'test.txt';
-$body = 'This is a test file.';
-$response = $cos->putObject($credentials['cos']['bucket'], $objectName, $body);
-
-// Download a file from IBM COS
-$fileName = 'test.txt';
-$response = $cos->getObject($bucket, $fileName);
-
-// Print the content of the downloaded file
-echo $response;
-```
-
-> Creates a new instance of the CloudObjectStorage class.
-```PHP
-new CloudObjectStorage($token, $serviceInstanceId, $endpoint, $bucketName)
-```
-
-**Parameters:**
-
-```
-$token (string): The IBM Cloud response token.
-$serviceInstanceId (string): The IBM COS service instance ID.
-$endpoint (string): The IBM COS endpoint.
-$bucketName (string): The name of the IBM COS bucket.
-```
-
-### PutObject
-
-> Upload a file to IBM COS.
-```PHP
-$cos->putObject($bucketName, $objectName, $body);
-```
-
-**Parameters:**
-
-```
-$bucketName (string): Bucket name where the object is to be uploaded.
-$objectName (string): The name of the object to load.
-$body (string): The content of the object to load, either as a string or a resource.
-$contentType (string|null): The content type of the object. If not specified, the service will choose a default content type.
-$metadata (array): Optional metadata to add to the target object.
-```
-
-**Response**
-Response true or false at the end of the request.
-
-### GetObject
-
-> Downloads a file from IBM COS.
-```PHP
-$cos->getObject($bucket, $fileName);
-```
-
-**Parameters:**
-
-```
-$bucket (string): The name of the bucket from which the file will be downloaded.
-$fileName (string): The name of the file to download.
-```
-
-**Response:**
-The content of the downloaded file.
-
-### CopyObject
-
-> Copies an object to another bucket, optionally renaming the object.
-```PHP
-$cos->copyObject($sourceBucket, $sourceObject, $destinationBucket, $destinationObject, $contentType = null, $metadata = []);
-```
-
-**Parameters:**
-
-```
-$sourceBucket (string): Origin bucket name.
-$sourceObject (string): The name of the source object to copy.
-$destinationBucket (string): Destination bucket name.
-$destinationObject (string): Name of the target object. If not specified, the name of the source object is used.
-$contentType (string|null): The content type of the object. If not specified, the service will choose a default content type.
-$metadata (array): Optional metadata to add to the target object.
-```
-
-**Response:**
-True if the operation completed successfully, false otherwise.
-
-### DeleteObject
-
-> Delete a object from the specified bucket.
-```PHP
-$cos->deleteObject($bucketName, $objectName);
-```
-
-**Parameters:**
-
-```
-$bucketName (string): Bucket name.
-$objectName (string): Name of the object to delete.
-```
-
-**Response:**
-True if the operation completed successfully, false otherwise.
-
-### ListObjects
-
-> Lists the objects in the specified bucket.
-```PHP
-$cos->listObjects($bucketName, $prefix = null, $delimiter = null);
-```
-
-**Parameters:**
-
-```
-$bucketName (string): Bucket name.
-$prefix (string|null): Prefix used to filter objects by key name.
-$delimiter (string|null): Used delimiter
-```
-
-**Response:**
-Response a list of objects belonging to the provided bucket.
-
-### CreateBucket
-
-> Creates a new bucket in the specified region.
-```PHP
-$cos->createBucket($bucketName, $region);
-```
-
-**Parameters:**
-
-```
-$bucketName (string): The name of the new bucket.
-$region (string|null): The region in which the bucket will be created. If not specified, the service's default region will be used.
-```
-
-**Response:**
-True if the operation completed successfully, false otherwise.
-
-### DeleteBucket
-
-> Elimina un bucket existente.
-```PHP
-$cos->deleteBucket($bucketName);
-```
-
-**Parameters:**
-
-```
-$bucketName (string):The name of the bucket to delete.
-```
-
-**Response:**
-True if the operation completed successfully, false otherwise.
-
-## **Text To Speech**
-
-The **TextToSpeech** class provides an easy way to interact with **IBM TTS**.
-
-```php
-use IBMCloud\Helpers\Config;
 use IBMCloud\TTS\TextToSpeech;
+use IBMCloud\TTS\Enum\VoiceOptions;
+use IBMCloud\TTS\Enum\AcceptOptions;
 
-// Load IBM Cloud credentials from a YAML file
-$credentials = Config::getCredentials('ibm-cloud.yaml');
+// Initialize TTS
+$tts = new TextToSpeech($token, $url);
 
-$token = $authenticator->getAccessToken();
-
-// Create an instance of TextToSpeech
-$tts = new TextToSpeech(
-    $token,
-    $credentials['tts']['url']
+// Synthesize speech
+$text = "Welcome to IBM Cloud SDK for PHP";
+$audio = $tts->synthesize(
+    $text,
+    AcceptOptions::AUDIO_MP3,
+    VoiceOptions::EN_US_ALLISON_V3_VOICE
 );
 
-// Define the necessary parameters
-$text = 'This is a test.';
-
-// The VoiceOptionsEnum class contains the supported voice models.
-use Sean\IbmPhpSdk\IBMCloud\TTS\Enum\VoiceOptions;
-$voice = VoiceOptions::EN_US_ALLISON_V3_VOICE;
-
-// The AcceptOptionsEnum class contains the accepted audio formats.
-use Sean\IbmPhpSdk\IBMCloud\TTS\Enum\AcceptOptions;
-$accept = AcceptOptions::AUDIO_MP3;
-
-// Make the request to IBM TTS
-$audio = $tts->synthesize($text, $accept, $voice);
-
-// Export the audio to a folder
-file_put_contents('./path/to/audio.mp3', $audio);
+// Save audio file
+file_put_contents('output.mp3', $audio);
 ```
 
-> Creates a new instance of the Text To Speech class.
-```PHP
-new TextToSpeech($token, $url)
-```
+## Speech-to-Text (STT)
 
-**Parameters:**
-
-```
-$token (string): The IBM Cloud response token.
-$url (string): IBM TTS URL.
-$version (string): Service version, by deafault V1.
-```
-
-### Synthesize
-
-> Synthesize audio from text using the Text to Speech service.
-```PHP
-$ttf->synthesize($text, $accept, $voice);
-```
-
-**Parameters:**
-
-```
-$text (string): The text to synthesize audio from.
-$accept (string): The audio format to return. Acceptable values can be found in the AcceptOptionsEnum class.
-$voice (string): The voice to use for the audio. Acceptable values can be found in the VoiceOptionsEnum class.
-```
-
-**Response:**
-The synthesized audio in the requested format.
-
-## **Speech To Text**
-
-The **SpeechToText** class provides an easy way to interact with **IBM STT**.
+Transcribe audio to text:
 
 ```php
-use IBMCloud\Helpers\Config;
 use IBMCloud\STT\SpeechToText;
+use IBMCloud\STT\Params\SpeechToTextParams;
+use IBMCloud\STT\Enum\MultimediaModels;
 
-// Load IBM Cloud credentials from a YAML file
-$credentials = Config::getCredentials('ibm-cloud.yaml');
+// Initialize STT
+$stt = new SpeechToText($token, $url);
 
-$token = $authenticator->getAccessToken();
-
-// Create an instance of TextToSpeech
-$sst = new SpeechToText(
-    $token,
-    $credentials['stt']['url']
-);
-
-// Define the necessary parameters
-$path = __DIR__.'\audio.mp3';
-
+// Configure transcription parameters
 $params = new SpeechToTextParams([
-    'audio' => $path,
+    'audio' => file_get_contents('audio.mp3'),
     'content_type' => 'audio/mp3',
-    'model' => MultimediaModels::SPANISH_CASTILIAN,
+    'model' => MultimediaModels::EN_US_BROADBAND,
     'timestamps' => true,
-    'word_alternatives_threshold' => 0.9,
-    'keywords' => ['example', 'keyword'],
-    'keywords_threshold' => 0.5
+    'word_confidence' => true,
+    'smart_formatting' => true
 ]);
 
-// Make the request to IBM STT
-$transcript = $sst->recognize($params);
-
-// Display transcribed content based on sent audio.
+// Transcribe audio
+$transcript = $stt->recognize($params);
 echo $transcript;
 ```
 
-> Creates a new instance of the Speech To Text class.
-```PHP
-new SpeechToText($token, $url)
-```
+## Error Handling
 
-**Parameters:**
-
-```
-$token (string): The IBM Cloud response token.
-$url (string): IBM TTS URL.
-$version (string): Service version, by deafault V1.
-```
-
-### Recognize
-
-> Recognize is a method that sends a POST request to the IBM Cloud Speech to Text API to transcribe an audio file.
-```PHP
-$stt->recognize($params);
-```
-
-**Parameters:**
-
-```
-$params (array): List of possible options.
-```
+The SDK provides comprehensive error handling:
 
 ```php
-new SpeechToTextParams([
-    'audio' => $path,
-    'content_type' => 'audio/mp3',
-    'model' => MultimediaModels::SPANISH_CASTILIAN,
-    'timestamps' => true,
-    'word_alternatives_threshold' => 0.9,
-    'keywords' => ['example', 'keyword'],
-    'keywords_threshold' => 0.5
-])
+try {
+    $result = $fm->generateText($prompt, $modelId, $params);
+} catch (\Exception $e) {
+    echo "Error: " . $e->getMessage();
+    
+    if ($e->getCode() === 401) {
+        echo "Authentication failed. Please check your API key.";
+    } elseif ($e->getCode() === 429) {
+        echo "Rate limit exceeded. Please try again later.";
+    }
+}
 ```
 
-- **audio:** the path or content of the audio file to transcribe.
-- **audio_metrics:** a boolean value indicating whether you want information about the quality of the input audio, such
-  as whether there is noise or whether speech is clear.
-- **continuous:** a boolean indicating whether continuous transcription (continue transcribing until audio input stops)
-  or single file transcription is desired.
-- **customization_id:** the ID of the custom language model to use for transcription. If not specified, the general
-  language model is used.
-- **events:** a string that specifies the type of events to send to a return URL. If not specified, no events will be
-  sent.
-- **inactivity_timeout:** the time (in seconds) that must elapse with no audio input activity before the transcription
-  session is closed. If not specified, the default value of 30 seconds is used.
-- **interim_results:** a boolean value indicating whether to return intermediate transcription results (interim results
-  before final transcription).
-- **keywords:** an array of keywords to search for in the transcript. If a keyword is found, an event can be sent to a
-  return URL.
-- **keywords_threshold:** the minimum level of confidence that must be had for a keyword to be considered as found. If
-  not specified, the default value of 0.5 is used.
-- **language_customization_id:** the ID of the custom language model to use for language detection. If not specified,
-  the general language detection model is used.
-- **max_alternatives:** the maximum number of transcription alternatives to return. If not specified, the default value
-  of 1 is used.
-- **model:** the ID of the language model to use for transcription. If not specified, the general language model is
-  used.
-- **profanity_filter:** a boolean value indicating whether to redact offensive content in the transcript.
-- **smart_formatting:** a boolean value indicating whether to add punctuation marks and capitalization corrections to
-  the transcript.
-- **speaker_labels:** a boolean value indicating whether to identify and label the speakers in the transcript.
-- **timestamps:** a boolean value indicating whether to include timestamps in the transcript.
-- **word_alternatives_threshold:** the minimum level of confidence that must be had for a word to be considered as found
-  in a transcription alternative. If not specified, the default value of 0.1 is used.
-- **word_confidence:** a boolean value indicating whether to return the confidence levels of individual words in the
-  transcript.
+## Testing
 
-**Response:**
-The transcript text in the requested format.
+Run the test suite:
 
-## Running Tests
-
-**1. To run the tests for the IBM Cloud services implemented in this project, follow the steps below:**
-
-* Clone the repository to your local machine.
-* Install the necessary dependencies by running composer install.
-* Create a .env or .yaml (in case of yaml you must respect the name (**ibm-cloud.yaml**) file in the root directory of
-  the project, and add environment variables
-
-**2. Run the tests for all services using the following command:**
-
-```
+```bash
+# Run all tests
 vendor/bin/phpunit ./tests
+
+# Run specific service tests
+vendor/bin/phpunit ./tests/WatsonX
+vendor/bin/phpunit ./tests/COS
+vendor/bin/phpunit ./tests/NLU
 ```
 
-**3. Replace ServiceName with the name of the service you want to test, i.e. COS, NLU, TTS, or STT.**
+## Examples
 
-```
-vendor/bin/phpunit ./tests/ SERVICE / TEST_CLASS
-```
+Check the `examples/` directory for complete working examples:
 
-This will run the tests for the IBM Cloud Object Storage service.
+- `watsonx_foundation_example.php` - Text generation with Foundation Models
+- `text_extraction_excel_test.php` - Extract text from Excel files
+- `text_extraction_clean_architecture.php` - Clean architecture pattern demonstration
+- `simple_connection_example.php` - Basic connection management
+- `cos_example.php` - Cloud Object Storage operations
+- `nlu_example.php` - Natural Language Understanding analysis
 
-**4. If all tests pass, you should see a message similar to the following:**
+## Contributing
 
-```
-OK (XX tests, XX assertions)
-```
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-If any tests fail, you will see an error message indicating the reason for the failure.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-Note: Some tests may fail if you do not have the necessary credentials or permissions to access certain resources on
-your IBM Cloud account.
+## Support
 
-## Frequent questions
+- **Issues**: https://github.com/nshkuro/ibm-cloud-sdk/issues
+- **Source**: https://github.com/nshkuro/ibm-cloud-sdk
+- **Documentation**: https://github.com/nshkuro/ibm-cloud-sdk/wiki
 
-**How can I get IBM Cloud credentials?**
+## License
 
-You can get IBM Cloud credentials from the IBM Cloud control panel. See the IBM Cloud documentation for more
-information.
+This project is licensed under the Apache-2.0 License - see the LICENSE file for details.
 
-**How can I fix authentication errors?**
+## Acknowledgments
 
-Make sure that the IBM Cloud credentials are correct and that they are set up correctly in the YAML or ENV file. You can
-also try regenerating the credentials and reconfiguring them.
+- Original SDK by Sean Luis
+- WatsonX AI integration by Nikolay Shkuro
+- IBM Cloud Services documentation and APIs
 
-**How can I report bugs or request new features?**
+## Upcoming Features
 
-You can report bugs or request new features in the SDK GitHub repository. See the "Contribute" section in the SDK
-README.md file for more information.
-
-## Contribute
-
-If you want to contribute to the development of the SDK, you can do so in several ways:
-
-If you find bugs or problems, you can report them on the SDK GitHub repository. If you want to request new features or
-enhancements, you can also do so in the SDK GitHub repository. If you want to fix bugs or add new features, you can fork
-the repository and submit a pull request with your changes.
-Before committing any changes, make sure that you have created proper unit and integration tests for your changes and
-that the documentation has been updated accordingly.
-
-## Conclusion
-
-The IBM Cloud SDK for PHP is a useful tool for interacting with IBM Cloud services from applications written in PHP.
-With the proper installation and configuration instructions, end users can use the SDK to interact with IBM NLU and IBM
-COS. Clear and complete documentation, along with use cases and integration tests, will help end users to use the SDK
-correctly and reduce the number of support questions. Additionally, the ability to contribute to the development of the
-SDK makes it a useful and flexible tool for any project that uses the IBM Cloud.
-
-## Upcoming integrations
-
-| Service                                         | Description                                                                                     | Status                  |
-|-------------------------------------------------|-------------------------------------------------------------------------------------------------|-------------------------|
-| IBM Cloud Object Storage (COS)                  | Allows users to interact with COS to store and retrieve files.                                  | :tada: Done             |
-| IBM Watson Natural Language Understanding (NLU) | Allows users to analyze and understand text with NLU.                                           | :tada: Done             |
-| IBM Watson Assistant                            | Add integration with IBM Watson Assistant for creating chatbots and virtual assistants          | :stopwatch: In Progress |
-| IBM Watson Language Translator                  | Add integration with IBM Watson Language Translator for text translation capabilities           | :stopwatch: In Progress |
-| IBM Watson Speech to Text (STT)                 | Add integration with IBM Watson Speech to Text for transcribing spoken language into text       | :tada: Done             |
-| IBM Watson Text to Speech (TTS)                 | Add integration with IBM Watson Text to Speech for converting written text into spoken language | :tada: Done             |
-| IBM Watson Visual Recognition                   | Add integration with IBM Watson Visual Recognition for image recognition and analysis           | :stopwatch: In Progress |
-| IBM Cloud Database                              | Add integration with IBM Cloud Databases for storing and retrieving data                        | :stopwatch: In Progress |
-| IBM Cloud Functions                             | Add integration with IBM Cloud Functions for serverless computing                               | :stopwatch: In Progress |
+| Service                                | Description                                           | Status          |
+|---------------------------------------|-------------------------------------------------------|-----------------|
+| WatsonX Foundation Models             | Text generation with advanced AI models              | ✅ Complete     |
+| WatsonX Text Extraction               | Document processing and text extraction              | ✅ Complete     |
+| Connection Manager                    | Independent Data Platform API connection management  | ✅ Complete     |
+| Cloud Object Storage (COS)            | Store and retrieve files with HMAC auth             | ✅ Complete     |
+| Natural Language Understanding (NLU)  | Analyze and understand text                         | ✅ Complete     |
+| Speech to Text (STT)                  | Transcribe spoken language into text                | ✅ Complete     |
+| Text to Speech (TTS)                  | Convert written text into spoken language           | ✅ Complete     |
+| Watson Assistant                      | Chatbots and virtual assistants                     | 🕐 In Progress  |
+| Language Translator                   | Text translation capabilities                       | 🕐 In Progress  |
+| Visual Recognition                    | Image recognition and analysis                      | 🕐 In Progress  |
+| Cloud Databases                       | Database integration                                | 🕐 In Progress  |
+| Cloud Functions                       | Serverless computing                                | 🕐 In Progress  |

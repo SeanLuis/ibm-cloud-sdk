@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
 use Exception;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Exceptions\IBMCloudSDKException;
 use Psr\Http\Message\ResponseInterface;
 
 /**

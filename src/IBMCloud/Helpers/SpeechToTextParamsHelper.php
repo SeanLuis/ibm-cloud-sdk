@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Helpers;
+namespace IBMCloud\Helpers;
 
 use InvalidArgumentException;
 

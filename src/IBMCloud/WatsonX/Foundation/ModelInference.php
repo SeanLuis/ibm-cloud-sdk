@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\Foundation;
+namespace IBMCloud\WatsonX\Foundation;
 
-use Sean\IbmPhpSdk\IBMCloud\WatsonX\Params\GenerationParams;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\Endpoints;
+use IBMCloud\WatsonX\Params\GenerationParams;
+use IBMCloud\Helpers\Endpoints;
 
 /**
  * IBM WatsonX Foundation Models - Model Inference

@@ -1,10 +1,10 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\Foundation;
+namespace IBMCloud\WatsonX\Foundation;
 
-use Sean\IbmPhpSdk\IBMCloud\WatsonX\Enums\ModelIds;
-use Sean\IbmPhpSdk\IBMCloud\WatsonX\Params\GenerationParams;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\Endpoints;
+use IBMCloud\WatsonX\Enums\ModelIds;
+use IBMCloud\WatsonX\Params\GenerationParams;
+use IBMCloud\Helpers\Endpoints;
 
 /**
  * WatsonX Foundation Models Factory

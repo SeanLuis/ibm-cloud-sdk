@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sean\IbmPhpSdk\IBMCloud\STT;
+namespace IBMCloud\STT;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\SpeechToTextException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\STT\MultimediaModelsInterface;
-use Sean\IbmPhpSdk\IBMCloud\STT\Enum\MultimediaModels as MM;
+use IBMCloud\Exceptions\SpeechToTextException;
+use IBMCloud\Interfaces\STT\MultimediaModelsInterface;
+use IBMCloud\STT\Enum\MultimediaModels as MM;
 
 class MultimediaModels implements MultimediaModelsInterface
 {

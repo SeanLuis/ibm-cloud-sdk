@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Exceptions;
+namespace IBMCloud\Exceptions;
 
 use Exception;
 

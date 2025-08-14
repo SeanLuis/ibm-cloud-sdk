@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces\TTS;
+namespace IBMCloud\Interfaces\TTS;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\TextToSpeechException;
+use IBMCloud\Exceptions\TextToSpeechException;
 
 /**
  * Interface for TTS service accept options.

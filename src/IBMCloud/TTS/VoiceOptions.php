@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sean\IbmPhpSdk\IBMCloud\TTS;
+namespace IBMCloud\TTS;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\TextToSpeechException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\TTS\VoiceOptionsInterface;
-use Sean\IbmPhpSdk\IBMCloud\TTS\Enum\VoiceOptions as VO;
+use IBMCloud\Exceptions\TextToSpeechException;
+use IBMCloud\Interfaces\TTS\VoiceOptionsInterface;
+use IBMCloud\TTS\Enum\VoiceOptions as VO;
 
 class VoiceOptions implements VoiceOptionsInterface
 {

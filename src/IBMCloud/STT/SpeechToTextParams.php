@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sean\IbmPhpSdk\IBMCloud\STT;
+namespace IBMCloud\STT;
 
 use InvalidArgumentException;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\SpeechToTextParamsHelper;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\STT\SpeechToTextParamsInterface;
+use IBMCloud\Helpers\SpeechToTextParamsHelper;
+use IBMCloud\Interfaces\STT\SpeechToTextParamsInterface;
 
 /**
  * Class SpeechToTextOptions

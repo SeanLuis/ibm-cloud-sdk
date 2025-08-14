@@ -1,13 +1,13 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Core;
+namespace IBMCloud\Core;
 
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Exceptions\IBMCloudSDKException;
 use Psr\Http\Message\ResponseInterface;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\BaseServiceInterface;
+use IBMCloud\Interfaces\BaseServiceInterface;
 
 /**
  * Abstract class for all service.

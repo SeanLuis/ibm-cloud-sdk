@@ -1,12 +1,12 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\WatsonX\TextExtraction;
+namespace IBMCloud\WatsonX\TextExtraction;
 
-use Sean\IbmPhpSdk\IBMCloud\WatsonX\Foundation\WatsonXService;
-use Sean\IbmPhpSdk\IBMCloud\COS\CloudObjectStorage;
-use Sean\IbmPhpSdk\IBMCloud\WatsonX\TextExtraction\Params\ExtractionParams;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\Endpoints;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\Config;
+use IBMCloud\WatsonX\Foundation\WatsonXService;
+use IBMCloud\COS\CloudObjectStorage;
+use IBMCloud\WatsonX\TextExtraction\Params\ExtractionParams;
+use IBMCloud\Helpers\Endpoints;
+use IBMCloud\Helpers\Config;
 
 /**
  * WatsonX Text Extraction Service with Cloud Object Storage Integration

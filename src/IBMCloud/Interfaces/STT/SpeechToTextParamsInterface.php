@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces\STT;
+namespace IBMCloud\Interfaces\STT;
 
 use InvalidArgumentException;
 
