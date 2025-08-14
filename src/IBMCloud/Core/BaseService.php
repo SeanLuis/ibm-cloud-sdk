@@ -47,7 +47,7 @@ abstract class BaseService implements BaseServiceInterface
      * @param string $version The version of the IBM service API to use.
      * @param Client|null $httpClient The HTTP client to use for requests.
      */
-    public function __construct(string $name, string $url, string $version = self::DEFAULT_API_VERSION, Client $httpClient = null)
+    public function __construct(string $name, string $url, string $version = self::DEFAULT_API_VERSION, ?Client $httpClient = null)
     {
         $this->name = $name;
         $this->url = $url;
@@ -66,7 +66,7 @@ abstract class BaseService implements BaseServiceInterface
     /**
      * @inheritDoc
      */
-    public function sendRequest(string $method, string $resource, string $path = null, array $options = []): ResponseInterface
+    public function sendRequest(string $method, string $resource, ?string $path = null, array $options = []): ResponseInterface
     {
         $url = $this->getUrl($path);
 

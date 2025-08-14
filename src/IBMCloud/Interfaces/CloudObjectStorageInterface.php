@@ -15,7 +15,7 @@ interface CloudObjectStorageInterface
      *
      * @return bool The response from the service.
      */
-    public function createBucket(string $bucketName, string $region = null): bool;
+    public function createBucket(string $bucketName, ?string $region = null): bool;
 
     /**
      * Deletes an existing bucket.
@@ -48,7 +48,7 @@ interface CloudObjectStorageInterface
      *
      * @return bool The response from the service.
      */
-    public function copyObject(string $sourceBucket, string $sourceObject, string $destinationBucket, string $destinationObject, string $contentType = null, array $metadata = []): bool;
+    public function copyObject(string $sourceBucket, string $sourceObject, string $destinationBucket, string $destinationObject, ?string $contentType = null, array $metadata = []): bool;
 
     /**
      * Uploads a new object to the specified bucket.
@@ -61,7 +61,7 @@ interface CloudObjectStorageInterface
      *
      * @return bool The response from the service.
      */
-    public function putObject(string $bucketName, string $objectName, string $body, string $contentType = null, array $metadata = []): bool;
+    public function putObject(string $bucketName, string $objectName, string $body, ?string $contentType = null, array $metadata = []): bool;
 
     /**
      * Deletes an object from the specified bucket.
@@ -82,7 +82,7 @@ interface CloudObjectStorageInterface
      *
      * @return array The response from the service.
      */
-    public function listObjects(string $bucketName, string $prefix = null, string $delimiter = null): array;
+    public function listObjects(string $bucketName, ?string $prefix = null, ?string $delimiter = null): array;
 
     /**
      * Lists the buckets in the service instance
