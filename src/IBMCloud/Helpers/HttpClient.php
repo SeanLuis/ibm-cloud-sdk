@@ -1,13 +1,13 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Helpers;
+namespace IBMCloud\Helpers;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\AuthenticationException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\HttpException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\HttpClientInterface;
+use IBMCloud\Exceptions\AuthenticationException;
+use IBMCloud\Exceptions\HttpException;
+use IBMCloud\Interfaces\HttpClientInterface;
 
 /**
  * The `HttpClient` class provides a simple interface for sending HTTP requests using the GuzzleHttp client.

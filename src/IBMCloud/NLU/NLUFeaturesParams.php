@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\NLU;
+namespace IBMCloud\NLU;
 
 use InvalidArgumentException;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\NLUFeaturesParamsHelper;
+use IBMCloud\Helpers\NLUFeaturesParamsHelper;
 
 /**
  * Class NLUFeaturesParams

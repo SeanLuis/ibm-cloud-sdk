@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\AuthenticationException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\HttpException;
+use IBMCloud\Exceptions\AuthenticationException;
+use IBMCloud\Exceptions\HttpException;
 
 interface HttpClientInterface
 {

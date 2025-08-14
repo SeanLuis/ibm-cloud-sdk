@@ -1,12 +1,12 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Auth;
+namespace IBMCloud\Auth;
 
 use GuzzleHttp\Exception\GuzzleException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\AuthenticationException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\HttpException;
-use Sean\IbmPhpSdk\IBMCloud\Helpers\HttpClient;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\IamAuthenticatorInterface;
+use IBMCloud\Exceptions\AuthenticationException;
+use IBMCloud\Exceptions\HttpException;
+use IBMCloud\Helpers\HttpClient;
+use IBMCloud\Interfaces\IamAuthenticatorInterface;
 
 /**
  * Provides authentication for IBM Cloud services using an IAM API key.

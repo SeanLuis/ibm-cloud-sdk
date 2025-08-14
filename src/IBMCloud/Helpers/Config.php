@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Helpers;
+namespace IBMCloud\Helpers;
 
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\ConfigInterface;
+use IBMCloud\Interfaces\ConfigInterface;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -62,6 +62,17 @@ class Config implements ConfigInterface
                     'api_key' => getenv('IBM_STT_API_KEY'),
                     'url' => getenv('IBM_STT_URL'),
                     'version' => getenv('IBM_STT_VERSION')
+                ],
+                'watsonx' => [
+                    'api_key' => getenv('IBM_API_KEY'),
+                    'url' => getenv('WX_URL'),
+                    'project_id' => getenv('WX_PROJECT_ID')
+                ],
+                'text_extraction' => [
+                    'api_key' => getenv('IBM_API_KEY'),
+                    'url' => getenv('WX_URL'),
+                    'project_id' => getenv('WX_PROJECT_ID'),
+                    'connection_asset_id' => getenv('CONNECTION_ASSET_ID')
                 ]
             ];
         } else {

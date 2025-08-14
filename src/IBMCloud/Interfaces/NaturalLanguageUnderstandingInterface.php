@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
 use Exception;
-use Sean\IbmPhpSdk\IBMCloud\NLU\NLUFeaturesParams;
+use IBMCloud\NLU\NLUFeaturesParams;
 
 /**
  * Interface for IBM Cloud Natural Language Understanding (NLU) service.

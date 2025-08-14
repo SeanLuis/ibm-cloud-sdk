@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
-use Sean\IbmPhpSdk\IBMCloud\STT\SpeechToTextParams;
+use IBMCloud\STT\SpeechToTextParams;
 
 interface SpeechToTextInterface
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\COS;
+namespace IBMCloud\COS;
 
-use Sean\IbmPhpSdk\IBMCloud\Core\BaseService;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\CloudObjectStorageInterface;
+use IBMCloud\Core\BaseService;
+use IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Interfaces\CloudObjectStorageInterface;
 
 /**
  * Class for interacting with IBM Cloud Object Storage (COS) service.
@@ -15,6 +15,11 @@ class CloudObjectStorage extends BaseService implements CloudObjectStorageInterf
      * The IBM Cloud Object Storage service name.
      */
     const SERVICE_NAME = 'cos';
+
+    /**
+     * Headers for HTTP requests.
+     */
+    protected array $headers = [];
 
     public function __construct($token, $resourceInstanceID, $url, $version = BaseService::DEFAULT_API_VERSION, $httpClient = null)
     {
@@ -27,7 +32,7 @@ class CloudObjectStorage extends BaseService implements CloudObjectStorageInterf
     /**
      * @inheritDoc
      */
-    public function createBucket(string $bucketName, string $region = null): bool
+    public function createBucket(string $bucketName, ?string $region = null): bool
     {
         $path = '/' . $bucketName;
         $headers = [
@@ -93,7 +98,7 @@ class CloudObjectStorage extends BaseService implements CloudObjectStorageInterf
     /**
      * @inheritDoc
      */
-    public function copyObject(string $sourceBucket, string $sourceObject, string $destinationBucket, string $destinationObject, string $contentType = null, array $metadata = []): bool
+    public function copyObject(string $sourceBucket, string $sourceObject, string $destinationBucket, string $destinationObject, ?string $contentType = null, array $metadata = []): bool
     {
         $path = '/' . $sourceBucket . '/' . $sourceObject;
 
@@ -131,7 +136,7 @@ class CloudObjectStorage extends BaseService implements CloudObjectStorageInterf
     /**
      * @inheritDoc
      */
-    public function putObject(string $bucketName, string $objectName, string $body, string $contentType = null, array $metadata = []): bool
+    public function putObject(string $bucketName, string $objectName, string $body, ?string $contentType = null, array $metadata = []): bool
     {
         $path = '/' . $bucketName . '/' . $objectName;
 
@@ -181,7 +186,7 @@ class CloudObjectStorage extends BaseService implements CloudObjectStorageInterf
     /**
      * @inheritDoc
      */
-    public function listObjects(string $bucketName, string $prefix = null, string $delimiter = null): array
+    public function listObjects(string $bucketName, ?string $prefix = null, ?string $delimiter = null): array
     {
         $path = '/' . $bucketName;
 

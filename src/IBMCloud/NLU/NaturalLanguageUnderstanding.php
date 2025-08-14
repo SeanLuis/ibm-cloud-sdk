@@ -1,10 +1,10 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\NLU;
+namespace IBMCloud\NLU;
 
-use Sean\IbmPhpSdk\IBMCloud\Core\BaseService;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\NaturalLanguageUnderstandingInterface;
+use IBMCloud\Core\BaseService;
+use IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Interfaces\NaturalLanguageUnderstandingInterface;
 
 /**
  * Class for interacting with IBM Cloud Natural Language Understanding (NLU) service.

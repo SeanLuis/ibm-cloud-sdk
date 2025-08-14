@@ -1,10 +1,10 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\STT;
+namespace IBMCloud\STT;
 
-use Sean\IbmPhpSdk\IBMCloud\Core\BaseService;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\SpeechToTextException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\SpeechToTextInterface;
+use IBMCloud\Core\BaseService;
+use IBMCloud\Exceptions\SpeechToTextException;
+use IBMCloud\Interfaces\SpeechToTextInterface;
 
 class SpeechToText extends BaseService implements SpeechToTextInterface
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sean\IbmPhpSdk\IBMCloud\STT;
+namespace IBMCloud\STT;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\SpeechToTextException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\STT\TelephoneModelsInterface;
-use Sean\IbmPhpSdk\IBMCloud\STT\Enum\TelephoneModels as TM;
+use IBMCloud\Exceptions\SpeechToTextException;
+use IBMCloud\Interfaces\STT\TelephoneModelsInterface;
+use IBMCloud\STT\Enum\TelephoneModels as TM;
 
 class TelephoneModels implements TelephoneModelsInterface
 {

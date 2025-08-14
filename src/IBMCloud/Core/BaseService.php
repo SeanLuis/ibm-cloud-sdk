@@ -1,13 +1,13 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Core;
+namespace IBMCloud\Core;
 
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Exceptions\IBMCloudSDKException;
 use Psr\Http\Message\ResponseInterface;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\BaseServiceInterface;
+use IBMCloud\Interfaces\BaseServiceInterface;
 
 /**
  * Abstract class for all service.
@@ -47,7 +47,7 @@ abstract class BaseService implements BaseServiceInterface
      * @param string $version The version of the IBM service API to use.
      * @param Client|null $httpClient The HTTP client to use for requests.
      */
-    public function __construct(string $name, string $url, string $version = self::DEFAULT_API_VERSION, Client $httpClient = null)
+    public function __construct(string $name, string $url, string $version = self::DEFAULT_API_VERSION, ?Client $httpClient = null)
     {
         $this->name = $name;
         $this->url = $url;
@@ -66,7 +66,7 @@ abstract class BaseService implements BaseServiceInterface
     /**
      * @inheritDoc
      */
-    public function sendRequest(string $method, string $resource, string $path = null, array $options = []): ResponseInterface
+    public function sendRequest(string $method, string $resource, ?string $path = null, array $options = []): ResponseInterface
     {
         $url = $this->getUrl($path);
 

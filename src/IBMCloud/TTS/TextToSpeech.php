@@ -1,12 +1,12 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\TTS;
+namespace IBMCloud\TTS;
 
-use Sean\IbmPhpSdk\IBMCloud\Core\BaseService;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\TextToSpeechException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\TextToSpeechInterface;
-use Sean\IbmPhpSdk\IBMCloud\TTS\Enum\AcceptOptions;
-use Sean\IbmPhpSdk\IBMCloud\TTS\Enum\VoiceOptions;
+use IBMCloud\Core\BaseService;
+use IBMCloud\Exceptions\TextToSpeechException;
+use IBMCloud\Interfaces\TextToSpeechInterface;
+use IBMCloud\TTS\Enum\AcceptOptions;
+use IBMCloud\TTS\Enum\VoiceOptions;
 
 class TextToSpeech extends BaseService implements TextToSpeechInterface
 {

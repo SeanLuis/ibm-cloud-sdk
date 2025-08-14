@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces;
+namespace IBMCloud\Interfaces;
 
 use Exception;
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\IBMCloudSDKException;
+use IBMCloud\Exceptions\IBMCloudSDKException;
 use Psr\Http\Message\ResponseInterface;
 
 /**
@@ -29,7 +29,7 @@ interface BaseServiceInterface
      * @return ResponseInterface The response from the IBM service API.
      * @throws IBMCloudSDKException
      */
-    public function sendRequest(string $method, string $resource, string $path = null, array $options = []): ResponseInterface;
+    public function sendRequest(string $method, string $resource, ?string $path = null, array $options = []): ResponseInterface;
 
     /**
      * Returns the URL for the IBM service API.

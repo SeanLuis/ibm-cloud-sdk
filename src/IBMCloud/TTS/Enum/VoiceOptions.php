@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sean\IbmPhpSdk\IBMCloud\TTS\Enum;
+namespace IBMCloud\TTS\Enum;
 
 final class VoiceOptions
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Interfaces\STT;
+namespace IBMCloud\Interfaces\STT;
 
-use Sean\IbmPhpSdk\IBMCloud\Exceptions\SpeechToTextException;
+use IBMCloud\Exceptions\SpeechToTextException;
 
 /**
  * Interface for STT service accept options.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\NLU\Model;
+namespace IBMCloud\NLU\Model;
 
 /**
  * Class Keywords

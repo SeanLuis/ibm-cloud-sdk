@@ -1,6 +1,6 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\STT\Enum;
+namespace IBMCloud\STT\Enum;
 
 class MultimediaModels
 {

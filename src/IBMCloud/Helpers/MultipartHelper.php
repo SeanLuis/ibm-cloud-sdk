@@ -1,9 +1,9 @@
 <?php
 
-namespace Sean\IbmPhpSdk\IBMCloud\Helpers;
+namespace IBMCloud\Helpers;
 
 use InvalidArgumentException;
-use Sean\IbmPhpSdk\IBMCloud\Interfaces\MultipartHelperInterface;
+use IBMCloud\Interfaces\MultipartHelperInterface;
 
 class MultipartHelper implements MultipartHelperInterface
 {

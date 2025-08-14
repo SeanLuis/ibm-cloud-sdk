@@ -1,12 +1,21 @@
 {
-    "name": "sean-luis/ibm-php-sdk",
-    "description": "IBM Cloud SDK for PHP",
+    "name": "nshkuro/ibm-cloud-sdk",
+    "description": "IBM Cloud SDK for PHP with WatsonX AI support - Foundation Models, Text Extraction, and Cloud Object Storage",
     "keywords": [
         "IBM Cloud Services",
         "PHP SDK",
         "Cloud Integration",
         "API Client",
         "IBM Watson",
+        "WatsonX AI",
+        "Foundation Models",
+        "Text Generation",
+        "Text Extraction",
+        "Document Processing",
+        "Cloud Object Storage",
+        "Connection Manager",
+        "Data Platform API",
+        "AI Integration",
         "Cloud Computing",
         "PHP Cloud Library",
         "Enterprise Integration",
@@ -25,7 +34,8 @@
         "ext-yaml": "*",
         "ext-fileinfo": "*",
         "ext-curl": "*",
-        "ext-simplexml": "*"
+        "ext-simplexml": "*",
+        "ext-json": "*"
     },
     "require-dev": {
         "phpunit/phpunit": "^10.0"
@@ -33,18 +43,29 @@
     "license": "Apache-2.0",
     "autoload": {
         "psr-4": {
-            "Sean\\IbmPhpSdk\\": "src/"
+            "IBMCloud\\": "src/IBMCloud/"
         }
     },
     "authors": [
+        {
+            "name": "Nikolay Shkuro",
+            "email": "nshkuro@example.com"
+        },
         {
             "name": "Sean Luis",
             "email": "seanluis47@gmail.com"
         }
     ],
+    "homepage": "https://github.com/nshkuro/ibm-cloud-sdk",
+    "support": {
+        "issues": "https://github.com/nshkuro/ibm-cloud-sdk/issues",
+        "source": "https://github.com/nshkuro/ibm-cloud-sdk"
+    },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "1.0.x-dev"
         }
-    }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
